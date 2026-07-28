@@ -46,6 +46,13 @@ Game's folder structure will look like this:
 ```
 Start the game, press `Insert` to open the menu.
 
+### Headless Plugin Loader mode
+Set `"imgui_enableOverlay": false` in `ACUFixes/ACUFixes-PluginLoader-config.json`
+to run the Plugin Loader without its DX11 Present hook and ImGui interface.
+Plugin discovery and backend initialization remain active, but the injection
+indicator, menu, console, and plugin UI callbacks are unavailable. This can be
+useful when another graphics-layer tool is incompatible with the overlay.
+
 To uninstall:
 1. Go to the game's folder.
 2. Delete the `version.dll`. The mod will not be loaded automatically anymore.

@@ -34,9 +34,12 @@ void StartupTasksAndHeartbeat()
     PluginLoader_VariousHooks_Start();
     PluginLoader_WhenSafeToApplyCodePatches();
 
-    PresentHookOuter::BasehookSettings_PresentHookOuter basehook;
-    Base::Fonts::SetFontSize(g_PluginLoaderConfig.fontSize);
-    Base::Start(basehook);
+    if (g_PluginLoaderConfig.imgui_enableOverlay)
+    {
+        PresentHookOuter::BasehookSettings_PresentHookOuter basehook;
+        Base::Fonts::SetFontSize(g_PluginLoaderConfig.fontSize);
+        Base::Start(basehook);
+    }
     g_IsPluginLoaderFullyInitialized = true;
     while (!Base::Data::Detached)
     {
