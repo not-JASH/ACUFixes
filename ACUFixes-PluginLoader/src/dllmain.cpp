@@ -34,9 +34,10 @@ void StartupTasksAndHeartbeat()
     PluginLoader_VariousHooks_Start();
     PluginLoader_WhenSafeToApplyCodePatches();
 
-    PresentHookOuter::BasehookSettings_PresentHookOuter basehook;
-    Base::Fonts::SetFontSize(g_PluginLoaderConfig.fontSize);
-    Base::Start(basehook);
+    // Headless build for compatibility with NVIDIA Smooth Motion.
+    // Plugin discovery and all initialization stages have completed above.
+    // Do not start DX11-BaseHook here: it installs the swap-chain Present hook
+    // and initializes ImGui, neither of which AssetOverrides needs at runtime.
     g_IsPluginLoaderFullyInitialized = true;
     while (!Base::Data::Detached)
     {

@@ -98,6 +98,11 @@ void BeforeActionKeysAreUpdatedFromScancodes_RunRawInputHooks(AllRegisters* para
 DEFINE_GAME_FUNCTION(GetCursorPos_P, 0x14273B3F0, void, __fastcall, (InputContainerBig* a1));
 void GetCursorPos_SkipIfCapturingMouse(AllRegisters* params)
 {
+    if (!Base::Data::IsImGuiInitialized)
+    {
+        GetCursorPos_P((InputContainerBig*)params->rcx_);
+        return;
+    }
     auto [blockMouse, blockKeyboard] = IsNeedToBlockGameInput();
     if (blockMouse) return;
     GetCursorPos_P((InputContainerBig*)params->rcx_);
